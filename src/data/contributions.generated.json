@@ -2,6 +2,23 @@
   "author": "Jarvis636431",
   "pullRequests": [
     {
+      "repository": "NervJS/taro",
+      "number": 19678,
+      "title": "feat(h5): 支持 createAudioContext",
+      "url": "https://github.com/NervJS/taro/pull/19678",
+      "body": "Closes #19677\n\n**这个 PR 做了什么？**\n\n用现有页面或组件 DOM 查找范围定位 Taro Audio，支持播放、暂停、跳转和换源。上下文留在创建时的页面范围，避免切页后控制同名组件。\n\n**验证**\n\n2 个 Jest 用例覆盖同名 ID、切页和脱离 DOM、播放控制及浏览器拒绝播放。\n\n**这个 PR 是什么类型？**\n\n- [x] 新功能 (Feature)\n\n**这个 PR 涉及以下平台：**\n\n- [x] Web 端（H5）\n\n\n**Chrome 157 联调**\n\nChrome 157 使用真实 Taro Audio Web Component 验证换源、跳转到 0.25 秒、播放和暂停。\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n- **新功能**\n  - H5 现已支持创建音频上下文，可在页面或组件范围内定位音频，并执行播放、暂停、跳转和设置音源操作。\n  - 支持在 React 和 Vue 组件（包括多根组件）中查找音频元素。\n  - 音频标识无效时会触发错误；播放请求失败时会记录警告。\n  - H5 音频上下文及播放、暂停和跳转操作已列入平台支持范围。\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+      "labels": [],
+      "createdAt": "2026-11-13T20:21:44Z",
+      "mergedAt": "2026-12-02T02:15:15Z",
+      "additions": 424,
+      "deletions": 10,
+      "changedFiles": 10,
+      "commits": 5,
+      "comments": 4,
+      "reviewComments": 7,
+      "mergedBy": "Single-Dancer"
+    },
+    {
       "repository": "converge-ai-labs/agent-foundation",
       "number": 2023,
       "title": "feat(service): filter trace queries by recorded agent identity",
