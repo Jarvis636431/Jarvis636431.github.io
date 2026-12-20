@@ -3,6 +3,23 @@
   "pullRequests": [
     {
       "repository": "converge-ai-labs/agent-foundation",
+      "number": 2433,
+      "title": "fix(console): allow trace metadata keys absent from the current page",
+      "url": "https://github.com/converge-ai-labs/agent-foundation/pull/2433",
+      "body": "> This pull request includes changes prepared by Codex using `gpt-6.1-sol` on behalf of @Jarvis636431.\n>\n> This pull request includes changes prepared by a13n-harness-ui using `gpt-6.2-sol` on behalf of @Wh1isper.\n\n## Summary\n\nTrace metadata filtering previously allowed only attribute names found on the currently loaded page. A reader looking for `run.label.order_id` could not enter that key when it appeared only on other traces, or when the current result was empty. The key field now accepts typed names and still suggests scalar, non-reserved attributes from the current page.\n\nTyped conditions survive focus changes, empty results, pagination and whole-window sorting. Service selector validation remains authoritative; rejected conditions stay editable for correction. The Console behavior contract, English/Chinese usage guide and all nine UI catalogs are updated.\n\nA colon separates the key from the value on the wire. Console pauses the search and keeps the draft editable when a key contains `:`. Values such as `order:123` still match exactly.\n\n![Desktop: a colon in the attribute name pauses the search](https://github.com/user-attachments/assets/c388187c-3a82-40aa-bef7-3b2de00f748a)\n\n![Mobile: the field error and draft remain visible](https://github.com/user-attachments/assets/75a307a6-fb0b-47a9-997a-697fbfa98824)\n\n## Related issue\n\nRefs #925.\n\n## Validation\n\n- 71 focused Traces/i18n tests passed, covering existing suggestions, custom keys absent from the page, empty-page entry, blur, pagination, sorting, clearing and correction after a reserved-key rejection. Console type checking passed.\n- 40 documentation/search source tests passed.\n- Checked the actual Console with intercepted API fixtures in Chrome at 1280×900 and 390×844. Verified the custom selector was sent, remained after blur and empty results, and caused no horizontal overflow.\n- Verified the key validation in Chromium with intercepted API requests at both sizes. Invalid keys paused queries even on refresh; correcting the key preserved the colon in the value. Regression tests cover a linked filter and editing a sorted, paginated search.\n\n## Checklist\n\n- [x] Tests cover the changed behavior, or the reason they are unnecessary is explained.\n- [x] Affected specifications, documentation, and automation are updated.\n- [x] Shared rules have clear owners, and added complexity serves a concrete current need under the [code quality principles](https://github.com/converge-ai-labs/agent-foundation/blob/main/DEVELOPMENT.md#code-quality-and-design).\n- [x] Breaking or compatibility-impacting changes are identified and documented.\n- [ ] AI-generated changes were reviewed and understood by the human author.\n- [ ] The PR title and labels describe the change accurately for generated release notes.\n",
+      "labels": ["bug"],
+      "createdAt": "2026-12-19T06:54:03Z",
+      "mergedAt": "2026-12-20T03:07:06Z",
+      "additions": 415,
+      "deletions": 89,
+      "changedFiles": 15,
+      "commits": 2,
+      "comments": 2,
+      "reviewComments": 0,
+      "mergedBy": "Wh1isper"
+    },
+    {
+      "repository": "converge-ai-labs/agent-foundation",
       "number": 2277,
       "title": "feat(console): filter traces by Agent identity and recorded Skill names",
       "url": "https://github.com/converge-ai-labs/agent-foundation/pull/2277",
